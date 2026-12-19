@@ -15,7 +15,7 @@ export const site = {
   founderRole: "Founder & Software Developer",
 
   /** Your live website address (set NEXT_PUBLIC_SITE_URL in .env). */
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://zerodot.tech").replace(/\/$/, ""),
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://zeero-dot.vercel.app/").replace(/\/$/, ""),
 
   phoneDisplay: "+91 96808 41772",
   phoneE164: "+919680841772",
