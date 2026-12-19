@@ -1,0 +1,156 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------
+   Base styles
+------------------------------------------------------------ */
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 88px; /* so #links are not hidden behind the sticky header */
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  body {
+    @apply bg-ground font-sans text-base leading-relaxed text-ink antialiased;
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+  /* Clear keyboard focus ring everywhere */
+  /* Coral ring with a white halo, so it shows on both light and teal backgrounds */
+  :focus-visible {
+    outline: 3px solid #d9481f;
+    outline-offset: 2px;
+    border-radius: 6px;
+    box-shadow: 0 0 0 5px #ffffff;
+  }
+  ::selection {
+    background: #ffede6;
+    color: #0b2a2a;
+  }
+}
+
+/* ------------------------------------------------------------
+   Reusable pieces
+------------------------------------------------------------ */
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-wrap;
+    padding-left: max(16px, env(safe-area-inset-left));
+    padding-right: max(16px, env(safe-area-inset-right));
+  }
+  .section {
+    @apply py-16 sm:py-20;
+  }
+
+  /* Buttons */
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-[15px] font-semibold no-underline transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  /* Main call-to-action (coral with dark text) */
+  .btn-accent {
+    @apply bg-cta text-ink shadow-cta hover:-translate-y-0.5 hover:brightness-105;
+  }
+  /* Secondary solid button (teal) */
+  .btn-brand {
+    @apply bg-brand text-white hover:-translate-y-0.5 hover:bg-brand-light hover:shadow-lg hover:shadow-brand/20;
+  }
+  .btn-outline-light {
+    @apply border-2 border-white/50 text-white hover:border-white hover:bg-white/10;
+  }
+  .btn-outline {
+    @apply border-2 border-brand/20 bg-white text-brand hover:border-brand hover:bg-ground;
+  }
+  .btn-whatsapp {
+    @apply bg-whatsapp text-whatsapp-ink hover:-translate-y-0.5 hover:shadow-lg hover:shadow-whatsapp/30;
+  }
+  .btn-sm {
+    @apply min-h-10 px-4 text-sm;
+  }
+
+  /* Cards */
+  .card {
+    @apply rounded-2xl border border-line bg-white shadow-card;
+  }
+  .card-hover {
+    @apply transition-all duration-300 hover:-translate-y-1 hover:border-accent/50 hover:shadow-lift;
+  }
+
+  /* Dark teal sections (hero, contact, call band): gradient + faint dots */
+  .surface-hero {
+    @apply relative isolate overflow-hidden bg-hero text-white;
+  }
+  .surface-hero::before {
+    content: "";
+    @apply pointer-events-none absolute inset-0 -z-10 bg-dots;
+    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), transparent 85%);
+  }
+
+  /* Small pill label above section headings */
+  .eyebrow {
+    @apply inline-flex w-fit items-center gap-2 rounded-full bg-accent-soft px-3 py-1 text-[12px] font-bold uppercase tracking-[0.12em] text-accent-text;
+  }
+  .eyebrow::before {
+    content: "";
+    @apply h-1.5 w-1.5 rounded-full bg-accent;
+  }
+  .eyebrow-light {
+    @apply bg-white/10 text-accent-light ring-1 ring-white/15;
+  }
+
+  /* Chips */
+  .chip {
+    @apply inline-flex items-center gap-2 rounded-full border border-line bg-ground px-4 py-2.5 text-[15px] font-medium;
+  }
+
+  /* Form fields */
+  .label {
+    @apply mb-1.5 block text-sm font-semibold text-brand;
+  }
+  .input {
+    @apply block min-h-12 w-full rounded-xl border border-[#BCD3D0] bg-white px-3.5 text-base text-ink placeholder:text-[#6E8784] transition-colors focus:border-brand focus:shadow-none focus:outline-none focus:ring-2 focus:ring-brand/30 aria-[invalid=true]:border-red-600;
+  }
+  textarea.input {
+    @apply py-3;
+  }
+  .field-error {
+    @apply mt-1.5 text-sm font-medium text-red-700;
+  }
+
+  .footer-link {
+    @apply transition-colors hover:text-white hover:underline;
+  }
+
+  /* Long text pages (privacy policy) */
+  .prose-simple h2 {
+    @apply mb-2 mt-8 text-xl font-bold text-brand;
+  }
+  .prose-simple p,
+  .prose-simple li {
+    @apply text-ink-soft;
+  }
+  .prose-simple ul {
+    @apply ml-5 list-disc space-y-1.5;
+  }
+  .prose-simple p + p {
+    @apply mt-3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

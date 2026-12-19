@@ -1,0 +1,268 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sunrise Haveli Hotel</title>
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Mulish:wght@400;600;700;800&display=swap">
+<style>
+/* Layout: a heritage-hotel homepage, arch motif hero, rooms as cards, menu as a list, booking form that writes a WhatsApp message */
+:root{
+  --ink:#16302F; --ink-soft:#4A5E5C; --ground:#F6F5F1; --paper:#FFFFFF;
+  --teal:#0F3D3E; --saffron:#E39B2D; --saffron-ink:#7A4B07; --line:#E2E0D8;
+  --display:'Cormorant Garamond', Georgia, serif; --body:'Mulish', system-ui, sans-serif;
+  color-scheme: light;
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+a{color:var(--teal)}
+h1,h2,h3{font-family:var(--display);line-height:1.1;text-wrap:balance;margin:0}
+.demo-bar{background:var(--saffron);color:#2B1A02;font-size:13px;font-weight:700;text-align:center;padding-block:6px}
+header.top{background:var(--teal);color:#fff;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--teal)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-size:26px;font-weight:700;letter-spacing:.5px}
+.nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0;font-weight:600;font-size:15px;flex-wrap:wrap}
+.nav ul a{color:#fff;text-decoration:none;opacity:.9}
+.nav ul a:hover,.nav ul a:focus-visible{opacity:1;text-decoration:underline}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;font-weight:800;font-size:15px;text-decoration:none;border:0;cursor:pointer;font-family:var(--body)}
+.btn-saffron{background:var(--saffron);color:#2B1A02}
+.btn-saffron:hover{background:#F0AE4A}
+.btn-ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.6)}
+:focus-visible{outline:3px solid var(--saffron);outline-offset:2px}
+.hero{background:var(--teal);color:#fff;padding-block:48px 64px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center}
+.eyebrow{font-size:13px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--saffron)}
+.hero h1{font-size:clamp(40px,6vw,68px);margin-top:10px}
+.hero p{font-size:18px;color:#D3E2E0;max-width:34em;margin:16px 0 26px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:30px;font-size:14px;color:#D3E2E0}
+.facts b{display:block;font-size:22px;color:#fff;font-family:var(--display)}
+.arch{max-width:100%;height:auto;display:block}
+section{padding-block:64px}
+.sec-head{display:flex;flex-direction:column;gap:6px;margin-bottom:28px}
+.sec-head h2{font-size:clamp(32px,4vw,44px)}
+.sec-head p{color:var(--ink-soft);margin:0;max-width:40em}
+.rooms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.room{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.room-art{height:150px;display:flex;align-items:flex-end;padding:16px;color:#fff}
+.room-body{padding:20px;display:flex;flex-direction:column;gap:10px;flex-grow:1}
+.room h3{font-size:28px}
+.room ul{margin:0;padding-left:18px;color:var(--ink-soft);font-size:15px}
+.price{margin-top:auto;display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding-top:10px;border-top:1px solid var(--line)}
+.price b{font-size:24px;font-variant-numeric:tabular-nums}
+.price span{color:var(--ink-soft);font-size:14px}
+.food{background:var(--paper)}
+.food-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.menu{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.menu li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px dashed var(--line)}
+.menu small{display:block;color:var(--ink-soft);font-size:14px}
+.menu b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.veg{display:inline-block;width:12px;height:12px;border:2px solid #15803D;border-radius:2px;position:relative;margin-right:8px;vertical-align:-1px}
+.veg::after{content:"";position:absolute;inset:2px;background:#15803D;border-radius:50%}
+.panel{background:var(--ground);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.panel h3{font-size:28px}
+.amen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;font-weight:600;font-size:15px}
+.amen div{display:flex;align-items:center;gap:10px}
+.amen svg{flex-shrink:0}
+.book-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:start}
+form{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field.full{grid-column:1/-1}
+label{font-weight:700;font-size:14px}
+input,select{font:inherit;min-height:46px;padding:0 12px;border:1px solid #C9C6BA;border-radius:10px;background:#fff;color:var(--ink);width:100%}
+.note{font-size:14px;color:var(--ink-soft)}
+.result{grid-column:1/-1;background:#ECF3F2;border-radius:12px;padding:14px;font-size:14px;display:flex;flex-direction:column;gap:10px}
+.contact-list{display:flex;flex-direction:column;gap:12px;font-size:16px}
+.contact-list div{display:flex;gap:12px;align-items:flex-start}
+footer{background:var(--teal);color:#D3E2E0;padding-block:28px;font-size:14px}
+.kar{background:#111C1C;color:#fff;padding-block:18px;font-size:15px}
+.kar .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.kar a{color:var(--saffron);font-weight:800}
+@media (max-width:860px){
+  .hero-grid,.food-grid,.book-grid{grid-template-columns:minmax(0,1fr)}
+  .rooms{grid-template-columns:minmax(0,1fr)}
+  .arch{max-width:360px;margin:0 auto}
+  .nav ul{display:none}
+}
+@media (max-width:480px){form{grid-template-columns:minmax(0,1fr)} .amen{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:no-preference){.btn{transition:background .15s}}
+</style>
+
+<div class="demo-bar">Sample website made by ZERO DOT Tech (hotel name and details are examples)</div>
+
+<header class="top">
+  <div class="wrap nav">
+    <div class="brand">Sunrise Haveli</div>
+    <ul>
+      <li><a href="#rooms">Rooms</a></li>
+      <li><a href="#food">Restaurant</a></li>
+      <li><a href="#book">Book</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="btn btn-saffron" href="#book">Book a room</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Heritage stay Â· Old City, Jaipur</div>
+      <h1>Wake up to Jaipur from a 100-year-old haveli</h1>
+      <p>Clean, comfortable rooms, a pure-veg rooftop restaurant and a 5-minute walk to Hawa Mahal. Book directly on WhatsApp and get the best price.</p>
+      <div class="hero-actions">
+        <a class="btn btn-saffron" href="#book">Check prices &amp; book</a>
+        <a class="btn btn-ghost" href="#rooms">See rooms</a>
+      </div>
+      <div class="facts">
+        <div><b>18</b>rooms</div>
+        <div><b>24Ã—7</b>front desk</div>
+        <div><b>Free</b>Wi-Fi &amp; parking</div>
+      </div>
+    </div>
+    <svg class="arch" viewBox="0 0 400 420" role="img" aria-label="Illustration of a haveli arch with a rising sun">
+      <rect x="0" y="0" width="400" height="420" rx="24" fill="#164E4F"/>
+      <path d="M60 420V200a140 140 0 0 1 280 0v220Z" fill="#E39B2D"/>
+      <path d="M90 420V205a110 110 0 0 1 220 0v215Z" fill="#F6C977"/>
+      <circle cx="200" cy="250" r="56" fill="#FFF1D6"/>
+      <rect x="90" y="330" width="220" height="90" fill="#0F3D3E"/>
+      <g fill="#164E4F"><rect x="110" y="345" width="30" height="75" rx="15"/><rect x="185" y="345" width="30" height="75" rx="15"/><rect x="260" y="345" width="30" height="75" rx="15"/></g>
+      <g fill="#E39B2D"><circle cx="60" cy="200" r="10"/><circle cx="340" cy="200" r="10"/><circle cx="200" cy="60" r="10"/></g>
+    </svg>
+  </div>
+</div>
+
+<section id="rooms">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow" style="color:var(--saffron-ink)">Rooms</div>
+      <h2>Pick your room</h2>
+      <p>All rooms have AC, hot water, TV and daily housekeeping. Prices are per night, including breakfast.</p>
+    </div>
+    <div class="rooms">
+      <article class="room">
+        <div class="room-art" style="background:#2F6F6E"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" aria-hidden="true"><path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6M3 14h18M6 10V7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v3M3 18v2M21 18v2"/></svg></div>
+        <div class="room-body">
+          <h3>Standard Room</h3>
+          <ul><li>Double bed, sleeps 2</li><li>Courtyard view</li></ul>
+          <div class="price"><b>â‚¹1,800</b><span>per night</span></div>
+        </div>
+      </article>
+      <article class="room">
+        <div class="room-art" style="background:#0F3D3E"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" aria-hidden="true"><path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6M3 14h18M6 10V7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v3M3 18v2M21 18v2"/></svg></div>
+        <div class="room-body">
+          <h3>Deluxe Jharokha</h3>
+          <ul><li>King bed, sleeps 2 + child</li><li>Window seat over the old city</li></ul>
+          <div class="price"><b>â‚¹2,900</b><span>per night</span></div>
+        </div>
+      </article>
+      <article class="room">
+        <div class="room-art" style="background:#9A5B0C"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" aria-hidden="true"><path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6M3 14h18M6 10V7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v3M3 18v2M21 18v2"/></svg></div>
+        <div class="room-body">
+          <h3>Family Suite</h3>
+          <ul><li>2 rooms, sleeps 4</li><li>Private sitting area</li></ul>
+          <div class="price"><b>â‚¹4,500</b><span>per night</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="food" class="food">
+  <div class="wrap food-grid">
+    <div>
+      <div class="sec-head">
+        <div class="eyebrow" style="color:var(--saffron-ink)">Rooftop restaurant</div>
+        <h2>Rajasthani thali with a fort view</h2>
+        <p>Open 7 am to 10:30 pm, for guests and walk-in visitors.</p>
+      </div>
+      <ul class="menu">
+        <li><div><span class="veg" aria-label="Veg"></span>Rajasthani Thali<small>Dal baati churma, gatte ki sabzi, ker sangri, roti</small></div><b>â‚¹450</b></li>
+        <li><div><span class="veg" aria-label="Veg"></span>Pyaaz Kachori &amp; Chai<small>Breakfast favourite</small></div><b>â‚¹120</b></li>
+        <li><div><span class="veg" aria-label="Veg"></span>Laal Maas style Paneer<small>Smoky red chilli gravy</small></div><b>â‚¹320</b></li>
+        <li><div><span class="veg" aria-label="Veg"></span>Ghewar<small>Seasonal sweet</small></div><b>â‚¹150</b></li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Included with every stay</h3>
+      <div class="amen">
+        <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F3D3E" stroke-width="2" aria-hidden="true"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M2 9a15 15 0 0 1 20 0"/><circle cx="12" cy="19.5" r="1"/></svg>Free Wi-Fi</div>
+        <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F3D3E" stroke-width="2" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/></svg>Breakfast</div>
+        <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F3D3E" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg>Free parking</div>
+        <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F3D3E" stroke-width="2" aria-hidden="true"><path d="M5 17h14l-1.5-6h-11Z"/><circle cx="8" cy="19" r="1.5"/><circle cx="16" cy="19" r="1.5"/><path d="M7 11l1-4h8l1 4"/></svg>Airport pickup</div>
+        <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F3D3E" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>24Ã—7 desk</div>
+        <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F3D3E" stroke-width="2" aria-hidden="true"><path d="M3 21h18M5 21V9l7-5 7 5v12M10 21v-6h4v6"/></svg>City tours</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="book">
+  <div class="wrap book-grid">
+    <div class="sec-head">
+      <div class="eyebrow" style="color:var(--saffron-ink)">Book direct</div>
+      <h2>Book in 1 minute on WhatsApp</h2>
+      <p>Fill your dates, tap the button, and your booking request opens in WhatsApp. Our team confirms within 15 minutes.</p>
+    </div>
+    <form id="bookForm" novalidate>
+      <div class="field"><label for="checkin">Check-in</label><input id="checkin" type="date" required></div>
+      <div class="field"><label for="checkout">Check-out</label><input id="checkout" type="date" required></div>
+      <div class="field"><label for="room">Room</label>
+        <select id="room"><option value="Standard Room|1800">Standard Room Â· â‚¹1,800</option><option value="Deluxe Jharokha|2900" selected>Deluxe Jharokha Â· â‚¹2,900</option><option value="Family Suite|4500">Family Suite Â· â‚¹4,500</option></select></div>
+      <div class="field"><label for="guests">Guests</label>
+        <select id="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></div>
+      <div class="field full"><label for="gname">Your name</label><input id="gname" type="text" placeholder="e.g. Rahul Verma" autocomplete="name"></div>
+      <div class="field full"><button class="btn btn-saffron" type="submit">Get price &amp; book on WhatsApp</button></div>
+      <div class="result" id="result" hidden></div>
+    </form>
+  </div>
+</section>
+
+<section id="contact" style="background:var(--paper)">
+  <div class="wrap">
+    <div class="sec-head"><h2>Find us</h2></div>
+    <div class="contact-list">
+      <div><b>Address:</b><span>[Hotel address], Old City, Jaipur, Rajasthan</span></div>
+      <div><b>Phone / WhatsApp:</b><span>[Hotel number]</span></div>
+      <div><b>Check-in:</b><span>12 noon Â· Check-out: 11 am</span></div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">Â© Sunrise Haveli, Jaipur</div></footer>
+<div class="kar"><div class="wrap"><span>Want a website like this for your hotel or shop?</span><a href="https://wa.me/919680841772?text=Hi%20KAR%20TECH%2C%20I%20saw%20the%20hotel%20demo%20website.%20I%20want%20one%20for%20my%20business." target="_blank" rel="noopener">ZERO DOT Tech Â· WhatsApp +91 96808 41772</a></div></div>
+
+<script>
+(function(){
+  var f=document.getElementById('bookForm'), r=document.getElementById('result');
+  var ci=document.getElementById('checkin'), co=document.getElementById('checkout');
+  function iso(d){return d.toISOString().slice(0,10)}
+  var t=new Date(); ci.value=iso(new Date(t.getTime()+86400000)); co.value=iso(new Date(t.getTime()+3*86400000)); ci.min=iso(t); co.min=ci.value;
+  ci.addEventListener('change',function(){co.min=ci.value});
+  function inr(n){return 'â‚¹'+n.toLocaleString('en-IN')}
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var a=new Date(ci.value), b=new Date(co.value);
+    var nights=Math.round((b-a)/86400000);
+    r.hidden=false;
+    if(!ci.value||!co.value||!(nights>0)){r.textContent='Please choose a check-out date after your check-in date.';return}
+    var parts=document.getElementById('room').value.split('|'), price=+parts[1], total=price*nights;
+    var name=document.getElementById('gname').value.trim()||'Guest';
+    var msg='Booking request (demo site)\nName: '+name+'\nRoom: '+parts[0]+'\nCheck-in: '+ci.value+'\nCheck-out: '+co.value+'\nGuests: '+document.getElementById('guests').value+'\nNights: '+nights+'\nTotal: '+inr(total);
+    r.innerHTML='';
+    var p=document.createElement('div'); p.innerHTML='<b>'+nights+' night'+(nights>1?'s':'')+' Ã— '+inr(price)+' = '+inr(total)+'</b>'; r.appendChild(p);
+    var a2=document.createElement('a'); a2.className='btn btn-saffron'; a2.target='_blank'; a2.rel='noopener';
+    a2.href='https://wa.me/919680841772?text='+encodeURIComponent(msg); a2.textContent='Send booking on WhatsApp'; r.appendChild(a2);
+    var n=document.createElement('div'); n.className='note'; n.textContent='On a real site this goes to the hotel\'s own WhatsApp number.'; r.appendChild(n);
+  });
+})();
+</script>
+
+</body>
+</html>
+

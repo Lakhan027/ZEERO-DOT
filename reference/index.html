@@ -1,0 +1,286 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ZERO DOT Tech</title>
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: small-agency homepage in the visiting-card colours: navy hero, services grid, business types, three packages, four-step process, demo work, contact */
+:root{
+  --navy:#1B2A4A; --navy-2:#2A3C63; --orange:#F28C28; --orange-ink:#B45309;
+  --ink:#1B2A4A; --ink-soft:#4A5875; --ground:#F7F8FB; --paper:#FFFFFF; --line:#E2E6EF; --peach:#FFEDD5;
+  --font:'Poppins', system-ui, sans-serif;
+  color-scheme: light;
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.6}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0}
+header.top{background:var(--navy);color:#fff;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--navy)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px}
+.k{width:40px;height:40px;border-radius:11px;background:var(--orange);color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px}
+.logo b{display:block;font-size:18px;letter-spacing:2px;line-height:1.1}
+.logo small{display:block;font-size:11px;color:#FDBA74;letter-spacing:.5px}
+.nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:15px;font-weight:500}
+.nav ul a{color:#fff;text-decoration:none;opacity:.9}
+.nav ul a:hover{opacity:1;text-decoration:underline}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;border:0;cursor:pointer;font-family:var(--font)}
+.btn-orange{background:var(--orange);color:var(--navy)}
+.btn-orange:hover{background:#F6A04B}
+.btn-outline{border:2px solid rgba(255,255,255,.55);color:#fff}
+.btn-navy{background:var(--navy);color:#fff}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.hero{background:var(--navy);color:#fff;padding-block:56px 72px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:center}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--orange)}
+.hero h1{font-size:clamp(34px,5.2vw,56px);margin:12px 0 16px}
+.hero h1 span{color:var(--orange)}
+.hero p{font-size:18px;color:#D6DCE8;max-width:33em;margin:0 0 26px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.proof{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.proof span{background:var(--navy-2);border-radius:999px;padding:6px 14px;font-size:14px}
+.phone{background:var(--paper);color:var(--ink);border-radius:28px;padding:14px;max-width:320px;margin-left:auto;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.phone-screen{background:var(--ground);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.bubble{background:var(--paper);border-radius:14px;padding:10px 12px;font-size:13px;line-height:1.45;border:1px solid var(--line)}
+.bubble.me{background:#DCF8C6;border-color:#C5EBAA;align-self:flex-end}
+.phone-top{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;padding:2px 4px 6px}
+.phone-top i{width:28px;height:28px;border-radius:50%;background:var(--orange);display:inline-block}
+section{padding-block:64px}
+.sec-head{display:flex;flex-direction:column;gap:6px;margin-bottom:28px;max-width:44em}
+.sec-head h2{font-size:clamp(28px,3.6vw,40px)}
+.sec-head p{color:var(--ink-soft);margin:0}
+.sec-head .eyebrow{color:var(--orange-ink)}
+.services{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.svc{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.svc .ic{width:46px;height:46px;border-radius:50%;background:var(--peach);display:flex;align-items:center;justify-content:center}
+.svc h3{font-size:17px}
+.svc p{margin:0;color:var(--ink-soft);font-size:14px}
+.svc.hot{background:var(--navy);color:#fff;border-color:var(--navy)}
+.svc.hot p{color:#D6DCE8}
+.svc.hot .ic{background:var(--orange)}
+.biz{background:var(--paper)}
+.biz-list{display:flex;flex-wrap:wrap;gap:10px}
+.biz-list span{display:inline-flex;align-items:center;gap:8px;background:var(--ground);border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-weight:600;font-size:15px}
+.biz-list svg{flex-shrink:0}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
+.plan{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.plan.best{border:2px solid var(--orange);position:relative}
+.badge{position:absolute;top:-13px;left:24px;background:var(--orange);color:var(--navy);font-size:12px;font-weight:800;padding:3px 12px;border-radius:999px;letter-spacing:.5px}
+.plan h3{font-size:20px}
+.plan .from{font-size:13px;color:var(--ink-soft)}
+.plan .amt{font-size:34px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+.plan ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:15px}
+.plan li{display:flex;gap:10px;align-items:flex-start}
+.plan li svg{flex-shrink:0;margin-top:3px}
+.plan .btn{margin-top:auto}
+.monthly{margin-top:18px;background:var(--peach);border-radius:16px;padding:16px 20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px;counter-increment:s;display:flex;flex-direction:column;gap:6px}
+.steps li::before{content:counter(s);width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.steps h3{font-size:17px}
+.steps p{margin:0;color:var(--ink-soft);font-size:14px}
+.work{background:var(--paper)}
+.demos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.demo{border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;background:var(--paper)}
+.demo-art{height:170px;display:flex;align-items:center;justify-content:center}
+.demo-body{padding:20px;display:flex;flex-direction:column;gap:8px;flex-grow:1}
+.demo-body h3{font-size:19px}
+.demo-body p{margin:0;color:var(--ink-soft);font-size:15px}
+.demo-body a{margin-top:auto;align-self:flex-start;color:var(--orange-ink);font-weight:700}
+.about-grid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center}
+.me{width:120px;height:120px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:800}
+.about p{margin:6px 0 0;color:var(--ink-soft);max-width:40em}
+.contact{background:var(--navy);color:#fff}
+.contact-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:start}
+.contact h2{font-size:clamp(28px,3.6vw,40px)}
+.contact p{color:#D6DCE8}
+.cards{display:flex;flex-direction:column;gap:12px}
+.c{background:var(--navy-2);border-radius:16px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.c div{min-width:0}
+.c small{display:block;color:#AFC0DA;font-size:13px}
+.c b{font-size:17px;word-break:break-word}
+.copy{background:transparent;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:999px;padding:0 14px;min-height:38px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.c a{color:var(--orange);font-weight:700}
+footer{background:#121D33;color:#AFC0DA;font-size:14px;padding-block:20px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.wa{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:20;background:#25D366;color:#063B1C;border-radius:999px;min-height:56px;padding:0 20px;display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+@media (max-width:960px){.services{grid-template-columns:repeat(2,minmax(0,1fr))} .steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:820px){.hero-grid,.contact-grid{grid-template-columns:minmax(0,1fr)} .plans,.demos{grid-template-columns:minmax(0,1fr)} .phone{margin:0 auto} .nav ul{display:none}}
+@media (max-width:520px){.services,.steps{grid-template-columns:minmax(0,1fr)} .about-grid{grid-template-columns:minmax(0,1fr)} .me{width:88px;height:88px;font-size:30px} .wa span{display:none} .wa{padding:0 16px}}
+</style>
+
+<header class="top">
+  <div class="wrap nav">
+    <div class="logo"><span class="k">K</span><div><b>ZERO DOT Tech</b><small>Knowledge â€¢ Action â€¢ Results</small></div></div>
+    <ul><li><a href="#services">Services</a></li><li><a href="#prices">Prices</a></li><li><a href="#work">Our work</a></li><li><a href="#contact">Contact</a></li></ul>
+    <a class="btn btn-orange" href="#contact">Get a free demo</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Websites Â· Apps Â· Social Media Â· Jaipur</div>
+      <h1>More customers for your business, <span>online</span></h1>
+      <p>We make websites, mobile apps, WhatsApp chatbots and social media ads for local businesses. Simple to use, fair price, and full support after delivery.</p>
+      <div class="row">
+        <a class="btn btn-orange" href="https://wa.me/919680841772?text=Hi%20KAR%20TECH%2C%20I%20want%20to%20know%20more%20about%20your%20services." target="_blank" rel="noopener">Talk on WhatsApp</a>
+        <a class="btn btn-outline" href="#work">See sample websites</a>
+      </div>
+      <div class="proof"><span>Free demo before you pay</span><span>Ready in 7â€“15 days</span><span>Hindi &amp; English support</span></div>
+    </div>
+    <div class="phone" aria-label="Example of a WhatsApp chatbot answering a customer" role="img">
+      <div class="phone-top"><i></i>Your Business Â· Assistant</div>
+      <div class="phone-screen">
+        <div class="bubble me">Is a room free this Saturday?</div>
+        <div class="bubble">Yes! Deluxe room is â‚¹2,900 per night with breakfast. Shall I book it for you?</div>
+        <div class="bubble me">Yes, for 2 people</div>
+        <div class="bubble">Done. Booking request sent. The hotel will confirm in 15 minutes.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head"><div class="eyebrow">What we do</div><h2>Everything your business needs online</h2><p>Pick one service or a full package. We explain everything in simple words.</p></div>
+    <div class="services">
+      <div class="svc"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8"/></svg></span><h3>Business Websites</h3><p>A good-looking site that works on every phone.</p></div>
+      <div class="svc"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="2" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span><h3>Mobile Apps</h3><p>Android and iPhone apps for booking, ordering and more.</p></div>
+      <div class="svc hot"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1B2A4A" stroke-width="2" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1ZM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg></span><h3>Social Media Ads</h3><p>Facebook and Instagram ads that bring calls and visits.</p></div>
+      <div class="svc"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="2" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg></span><h3>WhatsApp Chatbots</h3><p>Answers customers day and night, takes bookings.</p></div>
+      <div class="svc"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><h3>Online Booking</h3><p>Customers book tables, rooms or appointments themselves.</p></div>
+      <div class="svc"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="2" aria-hidden="true"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2ZM9 7h6M9 11h6M9 15h3"/></svg></span><h3>Billing Software</h3><p>Bills, stock and sales reports in one place.</p></div>
+      <div class="svc"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="2" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><h3>Google Maps Listing</h3><p>Show up when people search for shops near them.</p></div>
+      <div class="svc"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="2" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-2.5Z"/></svg></span><h3>Support &amp; Updates</h3><p>We keep your site safe, fast and up to date.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="biz">
+  <div class="wrap">
+    <div class="sec-head"><div class="eyebrow">Who we work with</div><h2>Websites for every type of business</h2></div>
+    <div class="biz-list">
+      <span>Hotels &amp; Guest Houses</span><span>Restaurants &amp; Cafes</span><span>Clinics &amp; Hospitals</span><span>Shops &amp; Showrooms</span><span>Schools &amp; Coaching</span><span>Gyms &amp; Salons</span><span>Real Estate</span><span>Travel Agents</span><span>Wedding &amp; Events</span><span>CA &amp; Professionals</span>
+    </div>
+  </div>
+</section>
+
+<section id="prices">
+  <div class="wrap">
+    <div class="sec-head"><div class="eyebrow">Packages</div><h2>Clear prices, no hidden charges</h2><p>Starting prices. The final price depends on what you need, and we tell you before we start.</p></div>
+    <div class="plans">
+      <div class="plan">
+        <h3>Basic</h3><div><div class="from">starting from</div><div class="amt">â‚¹5,000</div></div>
+        <ul>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="3" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Business website (up to 5 pages)</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="3" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Google Maps listing</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="3" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>WhatsApp &amp; call buttons</li>
+        </ul>
+        <a class="btn btn-navy" href="https://wa.me/919680841772?text=Hi%20KAR%20TECH%2C%20I%20am%20interested%20in%20the%20Basic%20package." target="_blank" rel="noopener">Ask about Basic</a>
+      </div>
+      <div class="plan best">
+        <span class="badge">MOST CHOSEN</span>
+        <h3>Standard</h3><div><div class="from">starting from</div><div class="amt">â‚¹15,000</div></div>
+        <ul>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="3" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Everything in Basic</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="3" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Chat assistant on website / WhatsApp</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="3" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Online booking or order form</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="3" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Social media page setup</li>
+        </ul>
+        <a class="btn btn-orange" href="https://wa.me/919680841772?text=Hi%20KAR%20TECH%2C%20I%20am%20interested%20in%20the%20Standard%20package." target="_blank" rel="noopener">Ask about Standard</a>
+      </div>
+      <div class="plan">
+        <h3>Premium</h3><div><div class="from">starting from</div><div class="amt">â‚¹35,000</div></div>
+        <ul>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="3" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Everything in Standard</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="3" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Mobile app (Android)</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="3" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Billing or management software</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="3" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>3 months free support</li>
+        </ul>
+        <a class="btn btn-navy" href="https://wa.me/919680841772?text=Hi%20KAR%20TECH%2C%20I%20am%20interested%20in%20the%20Premium%20package." target="_blank" rel="noopener">Ask about Premium</a>
+      </div>
+    </div>
+    <div class="monthly"><span><b>Social Media Ads</b> Â· managed monthly, from â‚¹3,000 per month + ad budget</span><span><b>Support plan</b> Â· hosting, updates and help, from â‚¹1,000 per month</span></div>
+  </div>
+</section>
+
+<section style="background:var(--paper)">
+  <div class="wrap">
+    <div class="sec-head"><div class="eyebrow">How it works</div><h2>From first call to going live</h2></div>
+    <ol class="steps">
+      <li><h3>Free meeting</h3><p>We visit you or talk on WhatsApp and understand your business.</p></li>
+      <li><h3>Free demo</h3><p>We show you a sample design before you pay anything.</p></li>
+      <li><h3>We build it</h3><p>50% advance to start. Ready in 7â€“15 days.</p></li>
+      <li><h3>Go live &amp; support</h3><p>Pay the rest when you are happy. We stay with you after launch.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="work" class="work" style="background:var(--ground)">
+  <div class="wrap">
+    <div class="sec-head"><div class="eyebrow">Sample work</div><h2>See what your website could look like</h2><p>Open these on your phone. Try the booking form and the chat assistant.</p></div>
+    <div class="demos">
+      <article class="demo">
+        <div class="demo-art" style="background:#0F3D3E"><svg width="150" height="120" viewBox="0 0 150 120" aria-hidden="true"><path d="M25 120V65a50 50 0 0 1 100 0v55Z" fill="#E39B2D"/><path d="M40 120V68a35 35 0 0 1 70 0v52Z" fill="#F6C977"/><circle cx="75" cy="80" r="18" fill="#FFF1D6"/></svg></div>
+        <div class="demo-body"><h3>Hotel website</h3><p>Rooms with prices, restaurant menu, and room booking on WhatsApp with the total worked out.</p><a href="hotel-demo.html" target="_blank" rel="noopener">Open hotel demo â†’</a></div>
+      </article>
+      <article class="demo">
+        <div class="demo-art" style="background:#0B6E7F"><svg width="120" height="120" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" fill="#DDF1F3"/><path d="M10 6h4v4h4v4h-4v4h-4v-4H6v-4h4Z" fill="#E8594A"/></svg></div>
+        <div class="demo-body"><h3>Clinic website with chat assistant</h3><p>Timings, "open now" status, time-slot booking and a chat assistant that answers patients any time.</p><a href="clinic-demo.html" target="_blank" rel="noopener">Open clinic demo â†’</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="about" style="background:var(--paper)">
+  <div class="wrap about-grid">
+    <div class="me" aria-hidden="true">LS</div>
+    <div>
+      <div class="eyebrow" style="color:var(--orange-ink)">Founder</div>
+      <h2 style="font-size:28px">Lakhan Sharma</h2>
+      <p>I am a software developer from Jaipur. I build websites, apps and smart tools that help local businesses get more customers and save time. You talk directly to me, from the first meeting to after your site goes live.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <div class="eyebrow">Contact</div>
+      <h2>Get a free demo for your business</h2>
+      <p>Send a message on WhatsApp with your business name. We will reply the same day.</p>
+      <a class="btn btn-orange" href="https://wa.me/919680841772?text=Hi%20KAR%20TECH%2C%20I%20want%20a%20free%20demo%20for%20my%20business." target="_blank" rel="noopener">Message on WhatsApp</a>
+    </div>
+    <div class="cards">
+      <div class="c"><div><small>Phone / WhatsApp</small><b>+91 96808 41772</b></div><button class="copy" type="button" data-copy="+91 9680841772">Copy</button></div>
+      <div class="c"><div><small>Email</small><b>lakhanpurohit27@hotmail.com</b></div><button class="copy" type="button" data-copy="lakhanpurohit27@hotmail.com">Copy</button></div>
+      <div class="c"><div><small>LinkedIn</small><b><a href="https://www.linkedin.com/in/lakhan-sharma27" target="_blank" rel="noopener">linkedin.com/in/lakhan-sharma27</a></b></div></div>
+      <div class="c"><div><small>Location</small><b>Jaipur, Rajasthan Â· We visit you</b></div></div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>Â© ZERO DOT Tech Â· Knowledge â€¢ Action â€¢ Results</span><span>Jaipur, Rajasthan</span></div></footer>
+
+<a class="wa" href="https://wa.me/919680841772?text=Hi%20KAR%20TECH" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#063B1C" stroke-width="2.2" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg><span>WhatsApp</span></a>
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){
+  b.addEventListener('click',function(){
+    var t=b.dataset.copy, done=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)};
+    try{navigator.clipboard.writeText(t).then(done,function(){b.textContent=t})}catch(e){b.textContent=t}
+  });
+});
+</script>
+
+</body>
+</html>
+
